@@ -4,7 +4,7 @@
 
 `baton-successfactors` is a connector for SAP SuccessFactors built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the OData V2 protocol to sync data about users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 # Credentials
 Please reference the [SAP SuccessFactors API Reference Guide- OData V2](https://help.sap.com/doc/a7c08a422cc14e1eaaffee83610a981d/2411/en-US/SF_HCM_OData_API_DEV.pdf) to configure the API credentials on SuccessFactors. To access SuccessFactor, you must provide the following:
 1. SAML API key from when you register the connector as an OAuth application in SuccessFactors.
@@ -44,13 +44,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_COMPANY_ID=company_id -e BATON_CID=client_id -e BATON_SAML_API_KEY=saml_api_key -e BATON_INSTANCE_URL=instance_url -e BATON_ISSUER_URL=issuer_url -e BATON_SUBJECT_NAME_ID=subject_name_id -e BATON_PUBLIC_KEY_FILE=/out/sf-cert.pem -e BATON_PRIVATE_KEY_FILE=/out/sf-key.pem public.ecr.aws/conductorone/baton-successfactors:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-successfactors/cmd/baton-successfactors@main
 
 baton-successfactors --public-key-file ./sf-cert.pem --private-key-file ./sf-key.pem
